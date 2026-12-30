@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taberna La Tapa · Carta (ejemplo)</title>
+<meta name="description" content="Ejemplo ficticio de carta digital con QR hecho por Vitrina.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7a2618">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#7a2618;--red2:#a13a26;--bg:#fbf6ee;--ink:#2a1a14;--mut:#6f5a4e;--line:#eadfce;--disp:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{font:400 16px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.demo{background:#101418;color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.demo a{color:#c6f36b}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+header{background:var(--red);color:#fff;padding:30px 0 28px}
+header .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font:800 38px/1 var(--disp);letter-spacing:-.03em}
+header p{margin-top:8px;color:#f3d9cf;font-size:15px}
+.lang{display:flex;border:1px solid rgba(255,255,255,.4);border-radius:99px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:#fff;font:600 14px Inter,sans-serif;min-width:46px;height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--red)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:9px;padding-bottom:9px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;line-height:44px;padding:0 16px;border-radius:99px}
+nav a.on{background:var(--red);color:#fff}
+section{padding:30px 0 0}
+h2{font:800 27px/1.1 var(--disp);letter-spacing:-.02em;color:var(--red);margin-bottom:6px}
+.it{padding:15px 0;border-bottom:1px solid var(--line)}
+.it .r{display:flex;justify-content:space-between;gap:18px;align-items:baseline}
+.it b{font-weight:600;font-size:17px}.it .p{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.it p{color:var(--mut);font-size:15px;margin-top:2px}
+.al{font-size:13px;color:var(--mut);margin-top:5px}
+.out .r{opacity:.55}.out .p{text-decoration:line-through}
+.so{display:inline-block;font-size:13px;font-weight:600;color:var(--red);background:#f5dfd6;border-radius:6px;padding:2px 8px;margin-top:6px}
+footer{min-height:46vh;padding:28px 0 calc(36px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px}
+:focus-visible{outline:3px solid #e8a33d;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Ejemplo ficticio de <a href="../">Vitrina</a></div>
+<header><div class="wrap"><div><h1>Taberna La Tapa</h1><p id="sub"></p></div>
+<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en" aria-label="English">EN</button></div></div></header>
+<nav aria-label="Carta"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="menu"></main>
+<footer class="wrap" id="foot"></footer>
+<script>
+const T={es:{sub:'Tapas y raciones',al:'Contiene',out:'Agotado hoy',foot:'Precios con IVA incluido. Si tienes alguna alergia, avísanos antes de pedir.'},
+en:{sub:'Tapas and sharing plates',al:'Contains',out:'Sold out today',foot:'Prices include VAT. If you have any allergy, please tell us before ordering.'}};
+const A={gluten:['gluten','gluten'],huevo:['huevo','egg'],leche:['lácteos','milk'],pescado:['pescado','fish'],crust:['crustáceos','crustaceans'],molus:['moluscos','molluscs'],sulf:['sulfitos','sulphites']};
+// [es, en, descripción es, descripción en, precio, alérgenos, agotado]
+const M=[
+['tapas','Tapas','Tapas',[
+['Croquetas de jamón','Ham croquettes','Caseras, cuatro unidades','Homemade, four pieces',4.5,['gluten','huevo','leche']],
+['Ensaladilla rusa','Potato and tuna salad','Con atún y mayonesa','With tuna and mayonnaise',3.8,['huevo','pescado']],
+['Patatas bravas','Spicy fried potatoes','Con salsa brava y alioli','With spicy sauce and garlic mayo',4.2,['huevo']],
+['Berenjenas con miel de caña','Aubergine with cane honey','Fritas y crujientes','Fried and crispy',4.8,['gluten']]]],
+['raciones','Raciones','Sharing plates',[
+['Boquerones fritos','Fried anchovies','Con limón','With lemon',9.5,['gluten','pescado']],
+['Calamares a la romana','Battered squid rings','','',11,['gluten','huevo','molus']],
+['Gambas al pil pil','Prawns in hot garlic oil','Con ajo y guindilla','With garlic and chilli',12,['crust'],1],
+['Tortilla de patatas','Spanish omelette','Con cebolla','With onion',8,['huevo']]]],
+['carnes','Carnes','Meat',[
+['Carrillada en salsa','Braised pork cheek','Guisada a fuego lento con vino','Slow-cooked in wine',11.5,['sulf']],
+['Secreto ibérico','Iberian pork','A la plancha, con patatas','Grilled, with potatoes',14,[]]]],
+['postres','Postres','Desserts',[
+['Tarta de queso','Cheesecake','Hecha en casa','Homemade',5,['gluten','huevo','leche']],
+['Arroz con leche','Rice pudding','Con canela','With cinnamon',4,['leche']]]],
+['bebidas','Bebidas','Drinks',[
+['Caña','Small draught beer','','',1.8,['gluten']],
+['Tinto de verano','Red wine and soda','','',2.8,['sulf']],
+['Vino dulce de Málaga','Málaga sweet wine','Copa','Glass',3,['sulf']],
+['Refresco','Soft drink','','',2.2,[]]]]];
+const $=i=>document.getElementById(i);let l='es';
+const eur=n=>n.toLocaleString(l,{minimumFractionDigits:2,maximumFractionDigits:2});
+function draw(){const e=l=='en'?1:0,t=T[l];document.documentElement.lang=l;$('sub').textContent=t.sub;$('foot').textContent=t.foot;
+document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+$('tabs').innerHTML=M.map(c=>`<a href="#${c[0]}">${c[1+e]}</a>`).join('');
+$('menu').innerHTML=M.map(c=>`<section id="${c[0]}"><h2>${c[1+e]}</h2>${c[3].map(i=>`<div class="it${i[6]?' out':''}"><div class="r"><b>${i[e]}</b><span class="p">${l=='en'?'€'+eur(i[4]):eur(i[4])+' €'}</span></div>${i[2+e]?`<p>${i[2+e]}</p>`:''}${i[5].length?`<div class="al">${t.al}: ${i[5].map(a=>A[a][e]).join(', ')}</div>`:''}${i[6]?`<span class="so">${t.out}</span>`:''}</div>`).join('')}</section>`).join('');mark()}
+let cur='';
+function mark(){let k=M[0][0];M.forEach(c=>{if($(c[0]).getBoundingClientRect().top<130)k=c[0]});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4&&scrollY>0)k=M[M.length-1][0];
+document.querySelectorAll('#tabs a').forEach(a=>{const on=a.hash=='#'+k;a.classList.toggle('on',on);if(on&&k!=cur)$('tabs').scrollTo({left:a.offsetLeft-20})});cur=k}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l=b.dataset.l;cur='';draw()});
+document.addEventListener('click',e=>{const a=e.target.closest('#tabs a');if(!a)return;e.preventDefault();$(a.hash.slice(1)).scrollIntoView()});
+addEventListener('scroll',mark,{passive:true});draw();
+</script>
+</body>
+</html>
